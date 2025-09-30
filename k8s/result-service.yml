@@ -1,0 +1,12 @@
+kind: Service
+apiVersion: v1
+metadata:
+  name: result-service
+  namespace: vote
+spec:
+  selector:
+    app: result
+  ports:
+  - port: 5000
+    targetPort: 80
+    protocol: TCP

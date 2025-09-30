@@ -1,11 +1,9 @@
-apiVersion: apps/v1
 kind: Deployment
+apiVersion: apps/v1
 metadata:
-  labels:
-    app: result
-  name: result
+  name: result-deploy
+  namespace: vote
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: result
@@ -15,8 +13,11 @@ spec:
         app: result
     spec:
       containers:
-      - image: dockersamples/examplevotingapp_result
-        name: result
+      - name: result-pod
+        image: gokarni/result
         ports:
         - containerPort: 80
-          name: result
+        env:
+        - name: PORT
+          value: "80"
+

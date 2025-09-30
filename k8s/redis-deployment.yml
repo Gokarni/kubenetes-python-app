@@ -1,11 +1,9 @@
-apiVersion: apps/v1
 kind: Deployment
+apiVersion: apps/v1
 metadata:
-  labels:
-    app: redis
-  name: redis
+  name: redis-deploy
+  namespace: vote
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: redis
@@ -15,14 +13,13 @@ spec:
         app: redis
     spec:
       containers:
-      - image: redis:alpine
-        name: redis
+      - name: redis-pod
+        image: redis
         ports:
         - containerPort: 6379
-          name: redis
         volumeMounts:
-        - mountPath: /data
-          name: redis-data
+        - name: redis-vol
+          mountPath: /data
       volumes:
-      - name: redis-data
-        emptyDir: {} 
+      - name: redis-vol
+        emptyDir: {}
